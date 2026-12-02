@@ -19,9 +19,19 @@ import heroBannerImg from "../assets/images/hero_onyx_banner_1795186902991.jpg";
 import showcasePortalImg from "../assets/images/showcase_portal_pro_1795186904787.jpg";
 import showcaseMarketImg from "../assets/images/showcase_market_ucp_1795186926850.jpg";
 import showcaseAdminImg from "../assets/images/showcase_admin_studio_1795186889078.jpg";
+import showcaseMinigamesImg from "../assets/images/showcase_minigames_pro_1795384947072.jpg";
+import showcaseMultiplatformImg from "../assets/images/showcase_multiplatform_pro_1795384947905.jpg";
+
+interface MinigameDetail {
+  id: string;
+  name: string;
+  subtitle: string;
+  description: string;
+  specs: string[];
+}
 
 interface ShowcaseTab {
-  id: "portal" | "market" | "admin";
+  id: "portal" | "minigames" | "multiplatform" | "market" | "admin";
   label: string;
   caption: string;
   title: string;
@@ -33,6 +43,7 @@ interface ShowcaseTab {
 
 interface ComparisonRow {
   feature: string;
+  detail: string;
   free: boolean;
   pro: boolean;
   category: "core" | "pro";
@@ -43,179 +54,286 @@ interface FaqItem {
   answer: string;
 }
 
+const MINIGAMES: MinigameDetail[] = [
+  {
+    id: "ruleta",
+    name: "Ruleta de la Fortuna",
+    subtitle: "Rueda SVG geométrica exacta · Sonido sintetizado",
+    description:
+      "Rueda vectorial con luces perimetrales, rebote físico de flecha y audio sintetizado en tiempo real. Configura casillas personalizadas de Monedas, Jackpot, Giro Gratis o Sin Premio con vista previa en vivo desde el Panel Admin.",
+    specs: [
+      "1 giro gratis diario opcional para retención diaria",
+      "Casillas, probabilidades y premios editables con vista previa en Admin",
+      "Aleatoriedad criptográfica verificada en servidor",
+    ],
+  },
+  {
+    id: "minas",
+    name: "Minas del Tesoro",
+    subtitle: "Tablero interactivo 5×5 · Retiro en cualquier turno",
+    description:
+      "El jugador elige de 1 a 20 trampas ocultas en un tablero de 25 casillas. Cada gema descubierta eleva el multiplicador progresivo en vivo con opción de retiro (Cash Out) en cualquier momento.",
+    specs: [
+      "1 a 20 trampas configurables con cálculo dinámico de multiplicador",
+      "Recuperación automática de sesión ante desconexiones o recargas",
+      "Límites de apuesta y control de margen desde el Panel Admin",
+    ],
+  },
+  {
+    id: "raspa",
+    name: "Raspa y Gana",
+    subtitle: "Carta raspable táctil y mouse · 9 joyas de MU",
+    description:
+      "Experiencia interactiva de raspado con mouse o dedo descubriendo 9 joyas clásicas de MU Online (Creation, Harmony, Soul, Bless, Life y Chaos) con premios instantáneos de hasta ×20.",
+    specs: [
+      "Soporte fluido para pantalla táctil móvil y cursor en escritorio",
+      "Premios multiplicadores hasta ×20 acreditados al instante",
+      "Feed en vivo con los últimos ganadores del servidor",
+    ],
+  },
+  {
+    id: "loteria",
+    name: "Lotería / Pozo Acumulado",
+    subtitle: "Cuenta regresiva en vivo · Reparto 60% / 25% / 15%",
+    description:
+      "Pozo progresivo en tiempo real con compra de boletos de código único, sorteos automáticos programados o manuales desde el Admin, reparto automático en 3 puestos e historial completo de rondas.",
+    specs: [
+      "Distribución automática de premios: 1.º 60%, 2.º 25% y 3.º 15%",
+      "Boletos con código único verificable e historial de ganadores",
+      "Ejecución automática al cierre del contador o disparo manual",
+    ],
+  },
+  {
+    id: "torre",
+    name: "Torre del Diablo",
+    subtitle: "Ascenso de 8 pisos · 3 niveles de dificultad",
+    description:
+      "Desafío vertical de 8 pisos con modos Fácil, Normal e Infernal. Cada piso superado incrementa el multiplicador con retiro instantáneo de ganancias antes de caer en una trampa.",
+    specs: [
+      "Tres dificultades independientes: Fácil, Normal e Infernal",
+      "Multiplicadores progresivos por piso y retiro instantáneo",
+      "Integrado directamente con las monedas de tu servidor",
+    ],
+  },
+];
+
 const SHOWCASE_TABS: ShowcaseTab[] = [
   {
     id: "portal",
     label: "Portal y Diseño PRO",
-    caption: "Edición FREE + Estudio de Diseño PRO",
-    title: "Estética RPG oscura de alto impacto con carga instantánea",
+    caption: "Plantilla Clásica Navy (FREE) + Estudio de Diseño PRO",
+    title: "Estética RPG oscura de alto impacto con carga en 1 petición",
     description:
-      "Un portal público con noticias enriquecidas, estado del servidor en tiempo real, contadores de Castle Siege, cronómetro de Eventos e Invasiones y rankings avanzados. Con PRO desbloqueas el Estudio de Diseño visual completo.",
+      "Portal optimizado con caché Stale-While-Revalidate, estado de puertos en vivo, Castle Siege, Widget Rey del MU / Golden Kill con script Lua descargable y chat comunitario moderable. Con PRO desbloqueas el Estudio de Diseño visual.",
     image: showcasePortalImg,
     imageAlt:
       "Interfaz del portal principal de Onyx CMS v4.1.2 mostrando estado de servidores, rankings de personajes y contadores de eventos",
     highlights: [
-      "Paletas exclusivas en PRO: Obsidiana, Carmesí, Esmeralda y esquemas personalizados",
-      "4 estilos de cabecera, bordes configurables (cuadrados, redondeados, biselados) y fondos en video",
-      "Sliders y mini-sliders promocionales administrables sin tocar código",
-      "Top Personajes, Clanes, PK, Eventos y fichas detalladas en tiempo real",
+      "Paletas PRO exclusivas: Obsidiana, Carmesí, Esmeralda, Azul Real y esquemas a medida",
+      "Bordes cuadrados, redondeados o biselados + 4 estilos de cabecera (incluyendo vista Moderna)",
+      "Fondo animado con video personalizado y Sliders / Mini-Sliders con enlaces y temporizadores",
+      "Rankings de Resets, Clanes con escudo renderizado, PK, Duelos y Eventos con filtro anti-staff",
+    ],
+  },
+  {
+    id: "minigames",
+    label: "Sala de Minijuegos",
+    caption: "Exclusivo PRO · 5 juegos conectados a la economía",
+    title: "Cinco minijuegos integrados para dinamizar la economía",
+    description:
+      "Mantén a tus jugadores activos incluso fuera del cliente del juego con Ruleta SVG, Minas del Tesoro 5×5, Raspa y Gana de joyas MU, Lotería con pozo acumulado y Torre del Diablo de 8 pisos.",
+    image: showcaseMinigamesImg,
+    imageAlt:
+      "Sala de Minijuegos PRO de Onyx CMS v4.1.2 con Ruleta de la Fortuna SVG, tablero Minas del Tesoro 5x5 y Raspa y Gana de joyas",
+    highlights: [
+      "Aleatoriedad criptográfica en servidor y control de margen de la casa desde Admin",
+      "Feed en vivo de últimos ganadores y límites de apuesta configurables",
+      "Recuperación automática de sesión en Minas y giro gratis diario en Ruleta",
+      "Reparto automático 60% / 25% / 15% en Lotería e historial auditable de rondas",
+    ],
+  },
+  {
+    id: "multiplatform",
+    label: "Multiplataforma e iOS",
+    caption: "Exclusivo PRO · PC, Android, iOS y MU Web",
+    title: "Lleva tu servidor a cualquier dispositivo con guía iOS integrada",
+    description:
+      "Destaca en la portada descargas independientes para Cliente PC (Windows), Android (APK), iOS (iPhone/iPad) y MU Web, acompañado de un módulo dedicado de Guía de Instalación iOS con video tutorial.",
+    image: showcaseMultiplatformImg,
+    imageAlt:
+      "Presentación multiplataforma de Onyx CMS v4.1.2 en monitor de escritorio PC, iPad e iPhone con guía de instalación iOS y teléfono Android",
+    highlights: [
+      "Bloque promocional multiplataforma con enlaces independientes por sistema operativo",
+      "Guía de Instalación iOS paso a paso 100% personalizable desde el Panel Admin",
+      "Reproductor de video tutorial compatible con YouTube o subida directa MP4 / WebM",
+      "Interfaz completamente adaptable para jugadores desde escritorio, tablet o móvil",
     ],
   },
   {
     id: "market",
-    label: "Panel UCP y Mercado P2P",
-    caption: "Panel de Usuario + Economía PRO",
-    title: "Monetización real y economía viva entre tus jugadores",
+    label: "UCP y Mercado P2P",
+    caption: "UCP Completo + WebShop y Comercio PRO",
+    title: "WebShop XML/TXT hasta Season 21 y Mercado P2P seguro",
     description:
-      "Cada jugador gestiona sus personajes (Reset, Clear PK, Unstuck, Guild y Banco) desde un UCP fluido con tour guiado. La Edición PRO suma WebShop XML/TXT hasta Season 21, Mercado P2P desde el baúl y comercio seguro de personajes.",
+      "Panel de usuario ágil con avatares de clase hasta Season 21, Reset web, reparto de puntos, Clear PK, Unstuck y Banco de Zen. En PRO suma WebShop oficial, Mercado P2P desde el baúl y comercio de personajes.",
     image: showcaseMarketImg,
     imageAlt:
       "Panel de usuario y Mercado P2P de ítems y personajes de Onyx CMS v4.1.2 con banco de monedas y vista de equipamiento",
     highlights: [
-      "WebShop Oficial con importador XML/TXT directo desde tu emulador (opciones excelentes, sockets, luck, skill)",
-      "Mercado P2P de ítems directo desde el baúl y mercado de personajes con comisiones configurables",
-      "Donaciones y recargas integradas (Binance, PayPal, PagoMóvil, Nequi) con aprobación de comprobantes",
-      "Cambio de clase hasta Season 21, cambio de nombre, transferencia de monedas y membresías VIP 1–3",
+      "WebShop Oficial con importador XML/TXT S6–S21 (excelentes, luck, skill, sockets y entrega directa)",
+      "Mercado P2P de Ítems directo desde el baúl con comisiones configurables por el Admin",
+      "Mercado P2P de Personajes con verificación automática de desconexión y transferencia segura",
+      "Cambio de Clase hasta Season 21, Cambio de Nombre y transferencia de monedas entre cuentas",
     ],
   },
   {
     id: "admin",
     label: "Panel Admin v4.1.2",
-    caption: "ACP v4.1.2 + Diagnóstico & Auditoría",
-    title: "Control total del servidor, seguridad y métricas en vivo",
+    caption: "Control total, seguridad IP/HWID y diagnóstico SQL",
+    title: "Administración sin fricción, auditoría y donaciones en vivo",
     description:
-      "Administra cuentas, monedas, bloqueos por Cuenta/IP/HWID, tickets de soporte, gráficas de ingresos y plugins desde una sola consola. Incluye instalador web en 4 pasos y herramientas de diagnóstico de base de datos.",
+      "Gestiona cuentas, rastreo de cuentas relacionadas por IP y HWID, baneos multicapa, pasarelas de pago, comprobantes, VIP 1–3, módulos visuales, SMTP, Wipe de servidor y reparación automática de BD.",
     image: showcaseAdminImg,
     imageAlt:
       "Panel de Administración ACP v4.1.2 de Onyx CMS con gráficas de ingresos, métricas activas y selector de paletas del Estudio de Diseño",
     highlights: [
-      "Dashboard en vivo con gráficas de ingresos por moneda y notificaciones de donaciones y tickets",
-      "Diagnóstico automático de tablas y monedas en SQL Server + herramientas de emergencia integradas",
-      "Gestión de Bans por Cuenta, IP y HWID, protección Rate-Limit y auditoría completa de logs",
-      "Activación de licencia PRO en 1 clic directamente desde el panel, sin reinstalar ni perder datos",
+      "Rastreo y baneo por Cuenta, IP y HWID con detección desde base de datos del juego y web",
+      "Donaciones con PayPal, Stripe, MercadoPago, Binance, PagoMóvil, Nequi y gráficas por moneda",
+      "Diagnóstico y reparación automática del esquema SQL + herramienta de Wipe integrada",
+      "Activación individual de Plugins, prueba SMTP y logs de auditoría en tiempo real",
     ],
   },
 ];
 
 const FREE_MODULES = [
   {
-    title: "Portal Principal Completo",
+    number: "01",
+    title: "Portal Principal y Navegación",
     items: [
-      "Noticias con editor enriquecido y gestión de portada",
-      "Estado del servidor en tiempo real y jugadores en línea",
-      "Contadores de Castle Siege y cronómetro en vivo de Eventos e Invasiones",
+      "Plantilla Clásica Navy con borde cuadrado y cabecera clásica minimalista",
+      "Estadísticas en vivo del servidor: jugadores online, cuentas, personajes, clanes y estado de puertos",
+      "Noticias y anuncios con editor enriquecido + calendario y temporizadores en vivo de Eventos e Invasiones",
+      "Widget de Castle Siege (dueño, alianza y contador) y Widget Rey del MU / Golden Kill con script Lua descargable",
+      "Chat en vivo comunitario con moderación (silenciar usuarios) + Descargas, Reglas, Comandos y Wiki editable",
     ],
   },
   {
-    title: "Rankings Avanzados",
+    number: "02",
+    title: "Rankings Completos",
     items: [
-      "Top Personajes por Resets, Grand Resets y Nivel",
-      "Top Clanes (Guilds), Top PK / Asesinos y Top Eventos",
-      "Fichas detalladas públicas de personajes y clanes",
+      "Ranking de Resets, Grand Resets y Nivel en tiempo real",
+      "Ranking de Clanes (Guilds) con escudo renderizado automáticamente",
+      "Ranking de Asesinos (PK / Killers), Duelos y Eventos (Blood Castle, Devil Square, Chaos Castle, Rey MU)",
+      "Buscador instantáneo de personajes y filtro desde el Admin para ocultar cuentas y clanes del Staff",
     ],
   },
   {
-    title: "Centro de Información",
+    number: "03",
+    title: "Cuenta y Panel de Usuario Básico",
     items: [
-      "Página de Descargas configurable desde el panel",
-      "Wiki / Base de Datos editable y Reglas del Servidor",
-      "Lista de Comandos, equipo Staff/GM y guía de conexión",
+      "Registro, inicio de sesión, recuperación de contraseña vía SMTP y cambio de clave o correo",
+      "Gestión de personajes con estadísticas completas y avatares de clase actualizados hasta Season 21",
+      "Reset web, repartir puntos de estadísticas, limpiar PK y destrabar personaje (Unstuck)",
+      "Banco Web (depósito/retiro y compra de Zen) y centro de notificaciones de cuenta",
     ],
   },
   {
-    title: "Panel de Usuario (UCP)",
+    number: "04",
+    title: "Panel de Administración Esencial",
     items: [
-      "Registro, inicio de sesión instantáneo y gestión de cuenta",
-      "Reset, Clear PK, Unstuck (destrabar personaje) y panel de personajes",
-      "Gestión de Guild, Banco de monedas y tour guiado para jugadores nuevos",
-    ],
-  },
-  {
-    title: "Panel de Administración (ACP v4.1.2)",
-    items: [
-      "Dashboard con estadísticas en vivo y gestión total de Cuentas y Personajes",
-      "Bloqueos y Bans por Cuenta, IP y HWID + visor de logs de auditoría",
-      "Diagnóstico de Base de Datos, herramientas de emergencia y gestor de plugins",
-    ],
-  },
-  {
-    title: "Diseño Base Profesional",
-    items: [
-      "Tema oscuro RPG clásico optimizado para escritorio y móvil",
-      "Instalador web guiado en 4 pasos sin editar archivos de código",
-      "Actualización a Edición PRO en 1 clic conservando todos tus datos",
+      "Dashboard con métricas reales del servidor y listado de las últimas 20 cuentas registradas",
+      "Búsqueda avanzada, rastreo de cuentas relacionadas por IP/HWID y sistema de baneos (Cuenta, IP y HWID)",
+      "Gestión completa de Noticias, Eventos e Invasiones, Descargas, Comandos, Reglas y Wiki",
+      "Control individual para activar o desactivar módulos visuales (Plugins) y logs de auditoría",
+      "Configuración SMTP con prueba de envío, herramienta de Wipe de servidor y Diagnóstico/Reparación de BD",
     ],
   },
 ];
 
 const PRO_MODULES = [
   {
-    category: "Economía, Tienda y Monetización",
+    number: "01",
+    category: "Sala de Minijuegos (5 Juegos Económicos)",
     items: [
       {
-        name: "WebShop Oficial + Catálogo XML/TXT (S6 – S21)",
+        name: "Ruleta SVG, Minas 5×5, Raspa y Gana, Lotería y Torre del Diablo",
         detail:
-          "Carga tus ítems directo desde los archivos del emulador con opciones excelentes, sockets, nivel, luck y skill (MuDevs e IGCN hasta Season 21).",
+          "Cinco juegos integrados a las monedas del servidor con aleatoriedad criptográfica en servidor, feed de ganadores en vivo y control de margen de la casa desde el Admin.",
+      },
+    ],
+  },
+  {
+    number: "02",
+    category: "Servidor Multiplataforma y Guía iOS",
+    items: [
+      {
+        name: "PC (Windows), Android (APK), iOS y MU Web",
+        detail:
+          "Bloque promocional en portada con enlaces independientes por plataforma y módulo dedicado de Guía de Instalación iOS con pasos editables y video tutorial (YouTube o subida directa MP4/WebM).",
+      },
+    ],
+  },
+  {
+    number: "03",
+    category: "Comercio y Tienda Avanzada",
+    items: [
+      {
+        name: "WebShop Oficial XML/TXT (S6–S21)",
+        detail:
+          "Importador directo desde tus archivos del emulador con opciones excelentes, luck, skill, sockets y entrega automática.",
       },
       {
         name: "Mercado P2P de Ítems y Personajes",
         detail:
-          "Comercio seguro entre jugadores directo desde el baúl o compra/venta de personajes con comisiones configurables.",
-      },
-      {
-        name: "Donaciones, Recargas y Gráficas de Ingresos",
-        detail:
-          "Soporte para Binance, PayPal, PagoMóvil, Nequi y métodos locales, aprobación de comprobantes con alertas en vivo y gráficas por moneda.",
-      },
-      {
-        name: "Gestión VIP (Niveles 1 – 3)",
-        detail:
-          "Compra y administración de membresías VIP por días o fechas con sincronización directa al emulador.",
+          "Compra y venta de ítems directo desde el baúl con comisiones configurables, y comercio de personajes con verificación de desconexión y traspaso seguro.",
       },
     ],
   },
   {
-    category: "Gamificación y Retención de Jugadores",
+    number: "04",
+    category: "Donaciones, Recargas y Sistema VIP",
     items: [
       {
-        name: "Ruleta de Monedas",
+        name: "Pasarelas Globales y Comprobantes",
         detail:
-          "Minijuego configurable con premios personalizables y control anti-abuso integrado.",
+          "PayPal, Stripe, MercadoPago, Binance, PagoMóvil, Nequi y métodos manuales, con aprobación/rechazo de comprobantes y gráficas de ingresos por moneda.",
       },
       {
-        name: "Reset Rewards y Vote Rewards",
+        name: "Gestión VIP Avanzada (Niveles 1, 2 y 3)",
         detail:
-          "Recompensas escalables automáticas al alcanzar metas de Resets y acreditación de premios por votar en tops.",
-      },
-      {
-        name: "Sistema de Referidos y Gift Codes",
-        detail:
-          "Premia invitaciones validando progreso o primer reset, y crea cupones promocionales limitados por usos o fecha.",
-      },
-      {
-        name: "Encuestas de Comunidad y Sección de Streamers",
-        detail:
-          "Recoge votaciones de tu comunidad y destaca a tus creadores de contenido en directo.",
+          "Compra y administración por días o fecha de expiración tanto desde la tienda de usuario como desde el Panel Admin.",
       },
     ],
   },
   {
+    number: "05",
+    category: "Gamificación y Retención de Comunidad",
+    items: [
+      {
+        name: "Reset Rewards, Vote Rewards, Referidos y Gift Codes",
+        detail:
+          "Premios automáticos por metas de Resets (monedas, Zen, VIP o ítems), votos con enfriamiento, enlaces únicos de referidos y cupones con límite de usos/expiración.",
+      },
+      {
+        name: "Streamers en Vivo y Encuestas",
+        detail:
+          "Tarjetas en portada con detección automática en directo de Twitch y TikTok, más encuestas comunitarias con resultados en tiempo real.",
+      },
+    ],
+  },
+  {
+    number: "06",
     category: "Servicios Avanzados, Soporte y Estudio PRO",
     items: [
       {
-        name: "Servicios Especiales de Jugador",
+        name: "Servicios de Cuenta y Atención al Jugador",
         detail:
-          "Cambio de Clase / Raza actualizado hasta Season 21, Cambio de Nombre y Transferencia de Monedas entre cuentas.",
+          "Cambio de Clase/Raza hasta Season 21, Cambio de Nombre, transferencia de monedas entre cuentas, Tickets de Soporte en vivo y Buzón de Sugerencias con votos.",
       },
       {
-        name: "Tickets de Soporte y Buzón de Sugerencias",
+        name: "Estudio de Diseño PRO y Sliders",
         detail:
-          "Atención organizada por prioridades con alertas en tiempo real dentro del Panel Admin.",
-      },
-      {
-        name: "Estudio de Diseño PRO",
-        detail:
-          "Paletas exclusivas (Obsidiana, Carmesí, Esmeralda y más), estilos de bordes, 4 cabeceras, fondos en video y sliders promocionales.",
+          "Paletas premium (Obsidiana, Carmesí, Esmeralda, Azul Real), bordes configurables, 4 estilos de cabecera (incluyendo Moderna), fondo en video y Sliders/Mini-Sliders con temporizadores.",
       },
     ],
   },
@@ -223,85 +341,81 @@ const PRO_MODULES = [
 
 const COMPARISON_ROWS: ComparisonRow[] = [
   {
-    feature: "Portal, Noticias, Rankings, Castle Siege y Eventos/Invasiones",
+    feature: "Portal, Rankings y Compatibilidad S6–S21",
+    detail:
+      "MSPro, MuDevs, Louis, IGCN, MuEmu, ZTeam · Inventario 16/25/32 bytes · Caché SWR · Castle Siege, Rey MU y Chat",
     free: true,
     pro: true,
     category: "core",
   },
   {
-    feature: "Descargas, Wiki editable, Reglas, Comandos y Staff/GM",
+    feature: "Rastreo IP/HWID, Baneos y Panel Admin Base",
+    detail:
+      "Dashboard en vivo, últimas 20 cuentas, baneo Cuenta/IP/HWID, Plugins, SMTP, Wipe, Diagnóstico SQL y Logs",
     free: true,
     pro: true,
     category: "core",
   },
   {
-    feature: "Panel de Usuario (Reset, Clear PK, Unstuck, Guild, Banco, Tour)",
-    free: true,
-    pro: true,
-    category: "core",
-  },
-  {
-    feature: "Panel Admin v4.1.2 + Bans IP/HWID + Diagnóstico BD + Logs",
-    free: true,
-    pro: true,
-    category: "core",
-  },
-  {
-    feature: "Multi-Emulador (MuDevs S6–S21, Louis, IGCN, MuEmu, ZTeam, TitanTech)",
-    free: true,
-    pro: true,
-    category: "core",
-  },
-  {
-    feature: "Instalador Web en 4 Pasos y Protección Anti-Fuerza Bruta",
-    free: true,
-    pro: true,
-    category: "core",
-  },
-  {
-    feature: "WebShop Oficial + Importador XML/TXT (Season 6 a Season 21)",
+    feature: "Sala de Minijuegos: Ruleta, Minas, Raspa y Gana, Lotería y Torre",
+    detail:
+      "5 juegos con RNG criptográfico, feed de ganadores en vivo, giro diario, cash out y control de margen en Admin",
     free: false,
     pro: true,
     category: "pro",
   },
   {
-    feature: "Mercado P2P de Ítems desde Baúl y Mercado de Personajes",
+    feature: "Servidor Multiplataforma PC / Android / iOS / MU Web + Video Tutorial iOS",
+    detail:
+      "Bloque multiplataforma en portada y guía paso a paso iOS con YouTube o subida directa MP4/WebM desde Admin",
     free: false,
     pro: true,
     category: "pro",
   },
   {
-    feature: "Donaciones, Pasarelas (Binance, PayPal, PagoMóvil, Nequi) y Gráficas",
+    feature: "WebShop XML/TXT + Mercado P2P de Ítems y Personajes",
+    detail:
+      "Catálogo S6–S21 con excelentes/sockets/luck/skill, comercio desde baúl con comisiones y venta de personajes",
     free: false,
     pro: true,
     category: "pro",
   },
   {
-    feature: "Gestión VIP (Niveles 1–3 por Fecha o Días)",
+    feature: "Donaciones, Pasarelas, Recargas y Gestión VIP 1–3",
+    detail:
+      "PayPal, Stripe, MercadoPago, Binance, PagoMóvil, Nequi, comprobantes, gráficas de ingresos y VIP por días/fecha",
     free: false,
     pro: true,
     category: "pro",
   },
   {
-    feature: "Ruleta de Monedas, Reset Rewards, Vote Rewards, Referidos y Gift Codes",
+    feature: "Reset Rewards, Vote Rewards, Referidos y Código Regalo",
+    detail:
+      "Metas de Reset con ítems/VIP, votos con enfriamiento, enlaces de invitación y Gift Codes anti-duplicados",
     free: false,
     pro: true,
     category: "pro",
   },
   {
-    feature: "Tickets de Soporte, Buzón de Sugerencias, Encuestas y Streamers",
+    feature: "Streamers en Vivo, Encuestas, Tickets y Sugerencias",
+    detail:
+      "Detección automática en vivo Twitch y TikTok, encuestas en tiempo real, Tickets de soporte y Buzón con votos",
     free: false,
     pro: true,
     category: "pro",
   },
   {
-    feature: "Cambio de Clase (hasta S21), Cambio de Nombre y Transferencias",
+    feature: "Servicios Avanzados: Cambio de Clase S21, Nombre y Transferencias",
+    detail:
+      "Cambio de clase/raza hasta Season 21, cambio de nombre de personaje y transferencia segura de monedas",
     free: false,
     pro: true,
     category: "pro",
   },
   {
-    feature: "Estudio de Diseño PRO (Paletas, 4 Cabeceras, Video BG y Sliders)",
+    feature: "Estudio de Diseño PRO, Temas, Video de Fondo y Sliders",
+    detail:
+      "Paletas Obsidiana/Carmesí/Esmeralda/Azul Real, bordes, 4 cabeceras, fondo de video y Sliders con temporizadores",
     free: false,
     pro: true,
     category: "pro",
@@ -310,24 +424,24 @@ const COMPARISON_ROWS: ComparisonRow[] = [
 
 const FAQ_ITEMS: FaqItem[] = [
   {
-    question: "¿Con qué emuladores y temporadas de MU Online es compatible?",
+    question: "¿Con qué emuladores, temporadas y estructuras de baúl es compatible?",
     answer:
-      "Onyx CMS v4.1.2 incluye auto-detección de esquema y soporte nativo desde Season 6 hasta Season 21, cubriendo MuDevs (S6–S21), Louis Emulator, IGCN, MuEmu, ZTeam y TitanTech sobre Microsoft SQL Server 2008 R2 hasta 2022.",
+      "Onyx CMS v4.1.2 soporta desde Season 6 hasta Season 21 (S6, S8, S12, S14, S16, S17, S18, S19, S20 y S21) con detección automática SQL para MSPro (S6–S21), MuDevs (S6–S21), Louis Emulator, IGCN, MuEmu y ZTeam. Detecta automáticamente inventarios y baúles de 16, 25 y 32 bytes y tablas CashShop (WCoinC, WCoinP, GoblinPoint, Z-Coins y Zen).",
   },
   {
-    question: "¿Puedo empezar en Edición FREE y pasar a PRO después sin perder datos?",
+    question: "¿Qué significa paquete autónomo sin instalar node_modules?",
     answer:
-      "Sí. La Edición FREE utiliza la misma base y estructura. Cuando decidas activar tu licencia PRO, solo ingresas tu clave desde el Panel de Administración en 1 clic y se desbloquean todos los módulos al instante, sin reinstalar ni tocar tu base de datos.",
+      "La distribución comercial viene compilada y protegida en un solo archivo app.js junto al frontend optimizado. No necesitas ejecutar npm install ni compilar nada en tu servidor: solo subes los archivos a tu VPS Windows o Linux con Node.js 18, 20, 22 o 24+, arrancas con node app.js (o PM2) y completas el instalador web en /install.",
   },
   {
-    question: "¿Necesito compilar código o instalar librerías en mi VPS?",
+    question: "¿Puedo comenzar en Edición FREE y actualizar luego a PRO sin perder datos?",
     answer:
-      "No. Onyx CMS v4.1.2 se entrega empaquetado y listo para ejecutarse en Node.js 18, 20, 22 o 24+. Solo subes los archivos, ejecutas node app.js (o con PM2) y abres /install en el navegador para completar la conexión en menos de 3 minutos.",
+      "Sí. Ambas ediciones comparten la misma base, tablas y rendimiento con caché inteligente. Cuando adquieras tu Licencia PRO Vitalicia, solo activas tu clave desde el Panel Admin y se desbloquean al instante la Sala de Minijuegos, Multiplataforma, WebShop, Mercado P2P y el Estudio de Diseño PRO sin reinstalar ni tocar tu SQL Server.",
   },
   {
-    question: "¿Cómo funciona la licencia PRO y el cambio de dominio?",
+    question: "¿Cómo funciona la Licencia PRO Vitalicia ($200) y la activación?",
     answer:
-      "La licencia PRO Vitalicia tiene un pago único de $200 sin mensualidades e incluye instalación gratuita y soporte prioritario. Solo debes crear tu cuenta en el portal y solicitar la activación por WhatsApp; una vez activada por el administrador, podrás gestionar tu clave y cambiar tu dominio/IP desde el Área de Cliente.",
+      "La Licencia PRO Vitalicia tiene un pago único de $200 sin mensualidades e incluye instalación gratuita y soporte prioritario. Solo debes crear tu cuenta en el portal y solicitar la activación por WhatsApp; una vez activada por el administrador, podrás gestionar tu clave y modificar tu dominio o IP desde el Área de Cliente.",
   },
 ];
 
@@ -368,7 +482,8 @@ function ImageWithFallback({
 
 export default function Landing() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [activeShowcase, setActiveShowcase] = useState<"portal" | "market" | "admin">("portal");
+  const [activeGameId, setActiveGameId] = useState<string>("ruleta");
+  const [activeShowcase, setActiveShowcase] = useState<ShowcaseTab["id"]>("portal");
   const [activeEdition, setActiveEdition] = useState<"free" | "pro">("pro");
   const [tableFilter, setTableFilter] = useState<"all" | "core" | "pro">("all");
   const [openFaq, setOpenFaq] = useState<number | null>(0);
@@ -390,7 +505,7 @@ export default function Landing() {
           }
         }
       } catch {
-        // Fallback gracefully if settings are restricted or offline
+        // Graceful fallback if offline
       }
     };
     loadPublicLinks();
@@ -402,6 +517,9 @@ export default function Landing() {
   const cleanWhatsapp = whatsappNumber.replace(/[^\d]/g, "") || "584242770219";
   const makeWhatsappLink = (message: string) =>
     `https://wa.me/${cleanWhatsapp}?text=${encodeURIComponent(message)}`;
+
+  const currentGame =
+    MINIGAMES.find((g) => g.id === activeGameId) || MINIGAMES[0];
 
   const currentShowcase =
     SHOWCASE_TABS.find((t) => t.id === activeShowcase) || SHOWCASE_TABS[0];
@@ -416,7 +534,7 @@ export default function Landing() {
       {/* Top Bar: strict 3-zone contract */}
       <header className="sticky top-0 z-50 border-b border-white/[0.08] bg-[#070709]/85 backdrop-blur-md">
         <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between gap-8">
-          {/* Zone 1: Clean single-element wordmark */}
+          {/* Zone 1: Single-element wordmark */}
           <a
             href="#inicio"
             className="font-display text-lg font-bold tracking-tight text-white whitespace-nowrap shrink-0 flex items-center gap-2.5"
@@ -432,6 +550,12 @@ export default function Landing() {
             aria-label="Navegación principal"
             className="hidden md:flex items-center gap-7 text-sm font-medium text-zinc-400"
           >
+            <a
+              href="#novedades"
+              className="hover:text-white transition-colors whitespace-nowrap shrink-0"
+            >
+              Novedades
+            </a>
             <a
               href="#arquitectura"
               className="hover:text-white transition-colors whitespace-nowrap shrink-0"
@@ -455,12 +579,6 @@ export default function Landing() {
               className="hover:text-white transition-colors whitespace-nowrap shrink-0"
             >
               Precios
-            </a>
-            <a
-              href="#requisitos"
-              className="hover:text-white transition-colors whitespace-nowrap shrink-0"
-            >
-              Requisitos
             </a>
           </nav>
 
@@ -488,11 +606,18 @@ export default function Landing() {
           <div className="md:hidden border-t border-white/[0.08] bg-[#0b0b0f] px-6 py-5 space-y-4">
             <div className="flex flex-col gap-3 text-sm font-medium text-zinc-300">
               <a
+                href="#novedades"
+                onClick={() => setMobileMenuOpen(false)}
+                className="py-1.5 hover:text-white"
+              >
+                Novedades v4.1.2
+              </a>
+              <a
                 href="#arquitectura"
                 onClick={() => setMobileMenuOpen(false)}
                 className="py-1.5 hover:text-white"
               >
-                Arquitectura
+                Arquitectura y Compatibilidad
               </a>
               <a
                 href="#ediciones"
@@ -515,13 +640,6 @@ export default function Landing() {
               >
                 Precios
               </a>
-              <a
-                href="#requisitos"
-                onClick={() => setMobileMenuOpen(false)}
-                className="py-1.5 hover:text-white"
-              >
-                Requisitos
-              </a>
             </div>
             <div className="pt-3 border-t border-white/[0.08]">
               <Link
@@ -539,38 +657,39 @@ export default function Landing() {
       <main>
         {/* Hero Section */}
         <section id="inicio" className="relative overflow-hidden border-b border-white/[0.08]">
-          {/* Atmospheric dark RPG background with measured contrast scrim */}
+          {/* Atmospheric dark obsidian RPG backdrop with measured contrast scrim */}
           <div className="absolute inset-0 pointer-events-none">
             <ImageWithFallback
               src={heroBannerImg}
-              alt="Fortaleza oscura de obsidiana con braseros dorados inspirada en el universo MU Online"
+              alt="Fortaleza oscura de obsidiana iluminada con fuego ámbar para servidores de MU Online"
               fallbackTitle="Onyx CMS v4.1.2"
-              className="w-full h-full object-cover object-center opacity-45"
+              className="w-full h-full object-cover object-center opacity-40"
             />
-            <div className="absolute inset-0 bg-gradient-to-b from-[#070709]/80 via-[#070709]/65 to-[#070709]" />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#070709] via-[#070709]/70 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-b from-[#070709]/80 via-[#070709]/70 to-[#070709]" />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#070709] via-[#070709]/80 to-transparent" />
           </div>
 
-          <div className="relative z-10 max-w-7xl mx-auto px-6 pt-20 pb-16 lg:pt-28 lg:pb-24">
+          <div className="relative z-10 max-w-7xl mx-auto px-6 pt-20 pb-16 lg:pt-24 lg:pb-24">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-stretch">
               <div className="lg:col-span-7 flex flex-col justify-center">
-                <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-medium text-amber-400/95 mb-5">
+                <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-medium text-amber-400 mb-5">
                   <span>Onyx CMS v4.1.2</span>
                   <span aria-hidden="true" className="text-zinc-600">·</span>
-                  <span className="text-zinc-300">Edición FREE y PRO</span>
-                  <span aria-hidden="true" className="text-zinc-600">·</span>
                   <span className="text-zinc-300">Season 6 a Season 21</span>
+                  <span aria-hidden="true" className="text-zinc-600">·</span>
+                  <span className="text-zinc-300">Edición FREE y PRO</span>
                 </div>
 
-                <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.75rem] font-bold tracking-tight leading-[1.06] text-white [text-wrap:balance] max-w-2xl">
-                  El sistema web definitivo para servidores de MU Online
+                <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.75rem] font-bold tracking-tight leading-[1.05] text-white [text-wrap:balance] max-w-2xl">
+                  CMS web de alto rendimiento para servidores de MU Online
                 </h1>
 
                 <p className="mt-6 text-base sm:text-lg text-zinc-300 leading-relaxed max-w-2xl">
-                  Deja atrás las webs lentas en PHP antiguo. Onyx CMS v4.1.2 corre sobre
-                  React y Node.js con instalador guiado en 4 pasos, estética RPG oscura de
-                  alto impacto y dos modalidades: comienza gratis hoy en Edición FREE o
-                  desbloquea la suite completa de monetización PRO en 1 clic.
+                  Paquete autónomo compilado en un solo <span className="font-mono text-zinc-100 text-[0.95em]">app.js</span> sin{" "}
+                  <span className="font-mono text-zinc-100 text-[0.95em]">node_modules</span>, con detección SQL automática para
+                  MSPro, MuDevs, Louis, IGCN, MuEmu y ZTeam. Inicia gratis con la Edición
+                  FREE y suma la Sala de Minijuegos, soporte Multiplataforma iOS/Android,
+                  WebShop XML/TXT y Mercado P2P con tu licencia PRO.
                 </p>
 
                 <div className="mt-9 flex flex-wrap items-center gap-4">
@@ -586,19 +705,19 @@ export default function Landing() {
                     </a>
                   ) : (
                     <Link
-                      to="/login"
+                      to="/login?mode=register"
                       className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg text-sm font-semibold bg-amber-500 text-zinc-950 hover:bg-amber-400 transition-colors whitespace-nowrap shrink-0"
                     >
                       <Download className="w-4 h-4" />
-                      Descargar Edición FREE
+                      Obtener Edición FREE
                     </Link>
                   )}
 
                   <a
                     href="#precios"
-                    className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg text-sm font-semibold text-zinc-100 border border-white/15 bg-white/[0.03] hover:bg-white/[0.08] transition-colors whitespace-nowrap shrink-0"
+                    className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg text-sm font-semibold text-zinc-100 border border-white/15 bg-white/[0.04] hover:bg-white/[0.09] transition-colors whitespace-nowrap shrink-0"
                   >
-                    Ver Licencia PRO
+                    Adquirir Licencia PRO
                     <ArrowRight className="w-4 h-4" />
                   </a>
 
@@ -616,81 +735,293 @@ export default function Landing() {
                 </div>
               </div>
 
-              {/* Right Focal Preview Frame */}
+              {/* Right Focal Visual Frame */}
               <div className="lg:col-span-5 flex flex-col justify-center">
-                <div className="rounded-xl overflow-hidden border border-white/12 bg-[#0d0d12] h-full flex flex-col">
+                <div className="relative rounded-xl overflow-hidden border border-white/15 bg-[#0d0d12] h-full flex flex-col">
+                  <div className="h-[1px] w-full bg-gradient-to-r from-transparent via-amber-500/60 to-transparent" />
                   <div className="aspect-video lg:flex-1 relative overflow-hidden">
                     <ImageWithFallback
                       src={showcasePortalImg}
-                      alt="Vista previa del portal Onyx CMS v4.1.2 con rankings en vivo y contadores de eventos"
+                      alt="Vista previa del portal principal de Onyx CMS v4.1.2"
                       fallbackTitle="Portal Onyx CMS v4.1.2"
                       className="w-full h-full object-cover"
                     />
                   </div>
-                  <div className="px-5 py-4 border-t border-white/[0.08] flex items-center justify-between gap-4 text-xs text-zinc-400">
-                    <span>Portal RPG + UCP + ACP v4.1.2</span>
+                  <div className="px-5 py-4 border-t border-white/[0.08] bg-[#0a0a0f] flex items-center justify-between gap-4 text-xs text-zinc-400">
+                    <span>Portal RPG · 5 Minijuegos · Multiplataforma · ACP v4.1.2</span>
                     <a
-                      href="#capturas"
-                      className="text-amber-400 hover:text-amber-300 font-medium whitespace-nowrap shrink-0"
+                      href="#novedades"
+                      className="text-amber-400 hover:text-amber-300 font-semibold whitespace-nowrap shrink-0"
                     >
-                      Ver capturas
+                      Ver novedades
                     </a>
                   </div>
                 </div>
               </div>
             </div>
 
-            {/* Full-width 4-column Technical Proof Strip below the Hero Split */}
+            {/* Full-width 4-column Technical Proof Strip */}
             <div className="mt-14 pt-10 border-t border-white/[0.08] grid grid-cols-2 lg:grid-cols-4 gap-8">
               <div>
                 <div className="font-mono text-2xl sm:text-3xl font-semibold text-white tabular-nums">
                   S6 – S21
                 </div>
                 <p className="mt-1.5 text-sm text-zinc-400 leading-snug">
-                  MuDevs, Louis Emulator, IGCN, MuEmu, ZTeam y TitanTech
+                  MSPro, MuDevs, Louis, IGCN, MuEmu y ZTeam · Inventario 16/25/32 bytes
                 </p>
               </div>
               <div>
                 <div className="font-mono text-2xl sm:text-3xl font-semibold text-white tabular-nums">
-                  &lt; 3 min
+                  1 app.js
                 </div>
                 <p className="mt-1.5 text-sm text-zinc-400 leading-snug">
-                  Instalador web guiado en 4 pasos con diagnóstico SQL automático
-                </p>
-              </div>
-              <div>
-                <div className="font-mono text-2xl sm:text-3xl font-semibold text-white tabular-nums">
-                  Node 18–24+
-                </div>
-                <p className="mt-1.5 text-sm text-zinc-400 leading-snug">
-                  Empaquetado listo para ejecutar con node app.js o PM2 sin compilar
+                  Paquete autónomo sin node_modules para Node.js 18, 20, 22 y 24+
                 </p>
               </div>
               <div>
                 <div className="font-mono text-2xl sm:text-3xl font-semibold text-amber-400 tabular-nums">
-                  1 clic
+                  5 Juegos
                 </div>
                 <p className="mt-1.5 text-sm text-zinc-400 leading-snug">
-                  Pasa de Edición FREE a PRO desde el Panel Admin sin perder datos
+                  Ruleta SVG, Minas 5×5, Raspa y Gana, Lotería y Torre del Diablo en PRO
+                </p>
+              </div>
+              <div>
+                <div className="font-mono text-2xl sm:text-3xl font-semibold text-white tabular-nums">
+                  1 Petición
+                </div>
+                <p className="mt-1.5 text-sm text-zinc-400 leading-snug">
+                  Inicio unificado con caché Stale-While-Revalidate e invalidación instantánea
                 </p>
               </div>
             </div>
           </div>
         </section>
 
-        {/* Section 2: Why Onyx CMS v4.1.2 (Asymmetric Bento Grid) */}
+        {/* Section 2: Novedades v4.1.2 (Interactive Spotlight) */}
+        <section id="novedades" className="py-24 px-6 border-b border-white/[0.08] bg-[#0a0a0e]">
+          <div className="max-w-7xl mx-auto">
+            <div className="max-w-3xl mb-14">
+              <p className="text-xs font-medium text-amber-400 mb-3">
+                Novedades de lanzamiento · Onyx CMS v4.1.2
+              </p>
+              <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-white [text-wrap:balance]">
+                Tres saltos técnicos diseñados para retener jugadores y multiplicar tu velocidad
+              </h2>
+              <p className="mt-4 text-base text-zinc-400 leading-relaxed">
+                La versión 4.1.2 incorpora la nueva Sala de Minijuegos conectada a la
+                economía del servidor, soporte Multiplataforma con Guía iOS en video y un
+                motor de caché inteligente con carga inicial en una sola petición.
+              </p>
+            </div>
+
+            {/* Highlight 1: Sala de Minijuegos Interactive Feature */}
+            <div className="rounded-xl border border-white/[0.09] bg-[#0e0e14] overflow-hidden mb-8">
+              <div className="h-[1px] w-full bg-gradient-to-r from-transparent via-amber-500/50 to-transparent" />
+              <div className="p-6 sm:p-8 border-b border-white/[0.08] flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+                <div className="max-w-2xl">
+                  <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-amber-400 mb-2">
+                    <span>01 · Novedad destacada</span>
+                    <span aria-hidden="true" className="text-zinc-600">·</span>
+                    <span className="text-zinc-400">Exclusivo Edición PRO</span>
+                  </div>
+                  <h3 className="font-display text-2xl sm:text-3xl font-bold text-white">
+                    Sala de Minijuegos: 5 juegos integrados a la economía
+                  </h3>
+                  <p className="mt-2 text-sm sm:text-base text-zinc-400 leading-relaxed">
+                    Todos respaldados por aleatoriedad criptográfica en servidor, feed en
+                    vivo de últimos ganadores y control de margen de la casa y límites desde
+                    el Panel Admin.
+                  </p>
+                </div>
+
+                {/* Interactive Game Selector */}
+                <div
+                  role="tablist"
+                  aria-label="Seleccionar minijuego"
+                  className="inline-flex flex-wrap items-center gap-1 p-1 rounded-lg bg-[#07070a] border border-white/[0.08]"
+                >
+                  {MINIGAMES.map((game) => {
+                    const active = game.id === activeGameId;
+                    return (
+                      <button
+                        key={game.id}
+                        type="button"
+                        role="tab"
+                        aria-selected={active}
+                        onClick={() => setActiveGameId(game.id)}
+                        className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
+                          active
+                            ? "bg-amber-500 text-zinc-950 font-semibold"
+                            : "text-zinc-400 hover:text-white"
+                        }`}
+                      >
+                        {game.name}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
+                <div className="lg:col-span-7 border-b lg:border-b-0 lg:border-r border-white/[0.08] bg-[#09090d]">
+                  <div className="aspect-video lg:h-full">
+                    <ImageWithFallback
+                      src={showcaseMinigamesImg}
+                      alt="Sala de Minijuegos PRO con Ruleta de la Fortuna SVG, tablero Minas del Tesoro 5x5 y cartas Raspa y Gana"
+                      fallbackTitle="Sala de Minijuegos PRO"
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                </div>
+
+                <div className="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between">
+                  <div>
+                    <p className="text-xs font-mono text-amber-400">
+                      {currentGame.subtitle}
+                    </p>
+                    <h4 className="mt-2 font-display text-2xl font-bold text-white">
+                      {currentGame.name}
+                    </h4>
+                    <p className="mt-3 text-sm text-zinc-300 leading-relaxed">
+                      {currentGame.description}
+                    </p>
+
+                    <ul className="mt-6 pt-5 border-t border-white/[0.08] space-y-3">
+                      {currentGame.specs.map((spec) => (
+                        <li
+                          key={spec}
+                          className="flex items-start gap-2.5 text-sm text-zinc-400 leading-snug"
+                        >
+                          <Check className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+                          <span>{spec}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className="mt-6 pt-5 border-t border-white/[0.08] flex items-center justify-between text-xs text-zinc-500">
+                    <span>RNG criptográfico en servidor · Feed en vivo</span>
+                    <a
+                      href="#precios"
+                      className="text-amber-400 hover:text-amber-300 font-semibold whitespace-nowrap shrink-0"
+                    >
+                      Incluido en PRO
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Highlight 2 & 3: Asymmetric Duo (Multiplatform iOS + Smart Cache Acceleration) */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+              {/* Highlight 2: Multiplataforma + Guía iOS */}
+              <article className="lg:col-span-7 rounded-xl border border-white/[0.09] bg-[#0e0e14] overflow-hidden flex flex-col">
+                <div className="aspect-[16/9] border-b border-white/[0.08] bg-[#09090d]">
+                  <ImageWithFallback
+                    src={showcaseMultiplatformImg}
+                    alt="Onyx CMS v4.1.2 multiplataforma en PC Windows, iPad, iPhone con guía de instalación iOS y Android"
+                    fallbackTitle="Soporte Multiplataforma e iOS"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <div className="p-7 flex-1 flex flex-col justify-between">
+                  <div>
+                    <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-amber-400 mb-2">
+                      <span>02 · Servidor Multiplataforma</span>
+                      <span aria-hidden="true" className="text-zinc-600">·</span>
+                      <span className="text-zinc-400">Exclusivo Edición PRO</span>
+                    </div>
+                    <h3 className="font-display text-2xl font-bold text-white">
+                      PC, Android, iOS y MU Web con Guía iOS en video
+                    </h3>
+                    <p className="mt-3 text-sm text-zinc-400 leading-relaxed">
+                      Bloque promocional en la portada con enlaces independientes para
+                      Cliente PC (Windows), Android (APK), iOS (iPhone/iPad) y MU Web.
+                      Incluye un módulo dedicado de Guía de Instalación iOS con pasos
+                      personalizables y reproductor de video tutorial compatible con YouTube o
+                      subida directa de video MP4/WebM desde el Panel Admin.
+                    </p>
+                  </div>
+                  <div className="mt-6 pt-4 border-t border-white/[0.08] flex flex-wrap gap-x-5 gap-y-1.5 text-xs font-mono text-zinc-400">
+                    <span>Windows PC</span>
+                    <span>Android APK</span>
+                    <span>iOS + Video MP4/WebM</span>
+                    <span>MU Web</span>
+                  </div>
+                </div>
+              </article>
+
+              {/* Highlight 3: Aceleración de Carga con Caché Inteligente */}
+              <article className="lg:col-span-5 rounded-xl border border-white/[0.09] bg-[#0e0e14] p-7 flex flex-col justify-between">
+                <div>
+                  <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-emerald-400 mb-2">
+                    <span>03 · Aceleración de Carga</span>
+                    <span aria-hidden="true" className="text-zinc-600">·</span>
+                    <span className="text-zinc-400">Incluido en FREE y PRO</span>
+                  </div>
+                  <h3 className="font-display text-2xl font-bold text-white">
+                    Caché inteligente en servidor y portada en 1 sola petición
+                  </h3>
+                  <p className="mt-3 text-sm text-zinc-400 leading-relaxed">
+                    Arquitectura reescrita para eliminar consultas redundantes sobre tu SQL
+                    Server y entregar una navegación instantánea incluso en aperturas con
+                    cientos de jugadores simultáneos.
+                  </p>
+
+                  <div className="mt-6 divide-y divide-white/[0.08] border-y border-white/[0.08]">
+                    <div className="py-4">
+                      <div className="text-sm font-semibold text-white">
+                        Carga unificada del inicio
+                      </div>
+                      <p className="mt-1 text-xs sm:text-sm text-zinc-400 leading-relaxed">
+                        Todos los datos críticos de portada (noticias, estado, rankings,
+                        Castle Siege y eventos) se resuelven en 1 sola petición optimizada.
+                      </p>
+                    </div>
+                    <div className="py-4">
+                      <div className="text-sm font-semibold text-white">
+                        Stale-While-Revalidate e invalidación automática
+                      </div>
+                      <p className="mt-1 text-xs sm:text-sm text-zinc-400 leading-relaxed">
+                        Sirve respuestas inmediatas desde memoria mientras actualiza en
+                        segundo plano y limpia el caché al instante al editar desde el Admin.
+                      </p>
+                    </div>
+                    <div className="py-4">
+                      <div className="text-sm font-semibold text-white">
+                        Consultas SQL agrupadas y métricas sin bloqueo
+                      </div>
+                      <p className="mt-1 text-xs sm:text-sm text-zinc-400 leading-relaxed">
+                        Consultas consolidadas y rastreo de visitas en segundo plano que no
+                        ralentizan el tiempo de respuesta de la web.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="mt-6 flex items-center justify-between text-xs text-zinc-400">
+                  <span>Multi-idioma ES / EN · Zonas horarias</span>
+                  <span className="font-mono text-emerald-400">FREE + PRO</span>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        {/* Section 3: Compatibilidad y Tecnología Base */}
         <section id="arquitectura" className="py-24 px-6 border-b border-white/[0.08]">
           <div className="max-w-7xl mx-auto">
             <div className="max-w-2xl mb-14">
               <p className="text-xs font-medium text-amber-400 mb-3">
-                Ingeniería y rendimiento · Arquitectura v4.1.2
+                Tecnología base · Incluida en FREE y PRO
               </p>
               <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-white [text-wrap:balance]">
-                Por qué los administradores migran a Onyx CMS
+                Compatibilidad real desde Season 6 hasta Season 21
               </h2>
               <p className="mt-4 text-base text-zinc-400 leading-relaxed">
-                Cada capa fue diseñada para responder en milisegundos bajo carga real,
-                proteger la economía del servidor y eliminar la configuración manual de archivos.
+                Sin editar código fuente ni lidiar con dependencias rotas en el VPS. Conecta
+                tu base SQL Server y deja que el instalador inteligente configure todo por ti.
               </p>
             </div>
 
@@ -699,18 +1030,20 @@ export default function Landing() {
                 <div>
                   <span className="font-mono text-xs text-zinc-500">01</span>
                   <h3 className="mt-3 font-display text-xl font-bold text-white">
-                    Velocidad y rendimiento extremo en React + Node.js
+                    Detección automática SQL, inventario 16/25/32 bytes y CashShop
                   </h3>
                   <p className="mt-3 text-sm sm:text-base text-zinc-400 leading-relaxed">
-                    Carga modular bajo demanda y sistema de caché inteligente en base de
-                    datos. Tus jugadores inician sesión en milisegundos y navegan entre
-                    rankings, mercado y perfiles sin recargas pesadas ni cuellos de botella de PHP.
+                    Soporte nativo para Season 6, 8, 12, 14, 16, 17, 18, 19, 20 y Season 21
+                    en MSPro (S6–S21), MuDevs (S6–S21), Louis Emulator, IGCN, MuEmu y ZTeam.
+                    Detecta automáticamente la estructura de inventario y baúl (16, 25 o 32
+                    bytes) junto con tablas de CashShop (WCoinC, WCoinP, GoblinPoint,
+                    Z-Coins y Zen).
                   </p>
                 </div>
-                <div className="mt-6 pt-5 border-t border-white/[0.06] flex flex-wrap gap-x-6 gap-y-2 text-xs text-zinc-400 font-mono">
-                  <span>SPA React moderna</span>
-                  <span>Caché SQL inteligente</span>
-                  <span>Carga bajo demanda</span>
+                <div className="mt-6 pt-5 border-t border-white/[0.06] flex flex-wrap gap-x-5 gap-y-2 text-xs text-zinc-400 font-mono">
+                  <span>MSPro & MuDevs S6–S21</span>
+                  <span>Louis · IGCN · MuEmu · ZTeam</span>
+                  <span>16 / 25 / 32 bytes</span>
                 </div>
               </article>
 
@@ -718,15 +1051,17 @@ export default function Landing() {
                 <div>
                   <span className="font-mono text-xs text-zinc-500">02</span>
                   <h3 className="mt-3 font-display text-xl font-bold text-white">
-                    Compatibilidad Multi-Emulador (S6 – S21)
+                    Paquete autónomo app.js sin node_modules
                   </h3>
                   <p className="mt-3 text-sm sm:text-base text-zinc-400 leading-relaxed">
-                    Auto-detección de esquema SQL y soporte nativo para MuDevs (Season 6 a
-                    Season 21), Louis Emulator, IGCN, MuEmu, ZTeam y TitanTech.
+                    Distribución comercial compilada y protegida en un único archivo{" "}
+                    <span className="font-mono text-zinc-200">app.js</span> más el frontend
+                    optimizado. No requiere instalar dependencias en el hosting y corre en
+                    Node.js 18, 20, 22 y 24+ sobre Windows y Linux.
                   </p>
                 </div>
                 <div className="mt-6 pt-5 border-t border-white/[0.06] text-xs text-zinc-400 font-mono">
-                  SQL Server 2008 R2 / 2012 / 2014 / 2017 / 2019 / 2022
+                  Node.js 18 · 20 · 22 · 24+ · Windows y Linux
                 </div>
               </article>
 
@@ -734,16 +1069,16 @@ export default function Landing() {
                 <div>
                   <span className="font-mono text-xs text-zinc-500">03</span>
                   <h3 className="mt-3 font-display text-xl font-bold text-white">
-                    Seguridad de nivel producción
+                    Instalador web inteligente paso a paso
                   </h3>
                   <p className="mt-3 text-sm sm:text-base text-zinc-400 leading-relaxed">
-                    Autenticación reforzada por tokens y cookies seguras, Rate-Limit contra
-                    fuerza bruta y abusos en economía, consultas blindadas contra inyección
-                    SQL, Bans por Cuenta, IP y HWID, y auditoría completa de logs.
+                    Detecta tu emulador SQL automáticamente, crea o repara las tablas web
+                    faltantes, admite instalación limpia o sobre una base en producción, y
+                    te deja iniciar en modo FREE o activar PRO al instante.
                   </p>
                 </div>
                 <div className="mt-6 pt-5 border-t border-white/[0.06] text-xs text-zinc-400 font-mono">
-                  Rate-Limit · Anti-SQLi · Bans IP/HWID · Auditoría
+                  Asistente /install · Reparación de esquema SQL
                 </div>
               </article>
 
@@ -751,43 +1086,43 @@ export default function Landing() {
                 <div>
                   <span className="font-mono text-xs text-zinc-500">04</span>
                   <h3 className="mt-3 font-display text-xl font-bold text-white">
-                    Instalador web guiado en 4 pasos y despliegue en 1 minuto
+                    Seguridad avanzada, rastreo IP/HWID y diagnóstico SQL
                   </h3>
                   <p className="mt-3 text-sm sm:text-base text-zinc-400 leading-relaxed">
-                    Sin editar archivos de configuración a mano. Conecta tu SQL Server desde
-                    el navegador, ejecuta el diagnóstico automático de tablas y monedas, crea
-                    tu cuenta administradora y deja la web operativa en menos de 3 minutos.
-                    Se entrega empaquetada para Node.js 18, 20, 22 y 24+ sin compilar nada en tu VPS.
+                    Autenticación con tokens JWT seguros, defensa anti-fuerza bruta y
+                    limitadores de velocidad en login, registro y operaciones económicas.
+                    Incluye rastreo de cuentas relacionadas y baneos por Cuenta, IP y HWID
+                    (detectados tanto en base de datos del juego como desde la web), más
+                    herramientas de diagnóstico y reparación desde el Panel Admin.
                   </p>
                 </div>
-                <div className="mt-6 pt-5 border-t border-white/[0.06] flex flex-wrap gap-x-6 gap-y-2 text-xs text-zinc-400 font-mono">
-                  <span>Asistente /install</span>
-                  <span>Diagnóstico de tablas</span>
-                  <span>Listo para PM2</span>
+                <div className="mt-6 pt-5 border-t border-white/[0.06] flex flex-wrap gap-x-5 gap-y-2 text-xs text-zinc-400 font-mono">
+                  <span>JWT + Rate-Limit</span>
+                  <span>Bans Cuenta / IP / HWID</span>
+                  <span>Multi-idioma ES / EN</span>
                 </div>
               </article>
             </div>
           </div>
         </section>
 
-        {/* Section 3: Interactive Visual Showcase */}
+        {/* Section 4: Interactive Visual Showcase */}
         <section id="capturas" className="py-24 px-6 border-b border-white/[0.08] bg-[#0a0a0e]">
           <div className="max-w-7xl mx-auto">
-            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+            <div className="flex flex-col xl:flex-row xl:items-end justify-between gap-6 mb-10">
               <div className="max-w-2xl">
                 <p className="text-xs font-medium text-amber-400 mb-3">
-                  Recorrido visual · Interfaz v4.1.2
+                  Recorrido visual · Plataforma v4.1.2
                 </p>
                 <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-white [text-wrap:balance]">
-                  Diseñado para retener jugadores y simplificar tu gestión
+                  Explora cada módulo de Onyx CMS por dentro
                 </h2>
               </div>
 
-              {/* Interactive Segmented Control */}
               <div
                 role="tablist"
                 aria-label="Vistas de la plataforma"
-                className="inline-flex items-center p-1 rounded-lg bg-[#13131a] border border-white/[0.08] self-start lg:self-auto overflow-x-auto max-w-full"
+                className="inline-flex items-center p-1 rounded-lg bg-[#13131a] border border-white/[0.08] self-start xl:self-auto overflow-x-auto max-w-full"
               >
                 {SHOWCASE_TABS.map((tab) => {
                   const isActive = tab.id === activeShowcase;
@@ -798,7 +1133,7 @@ export default function Landing() {
                       role="tab"
                       aria-selected={isActive}
                       onClick={() => setActiveShowcase(tab.id)}
-                      className={`px-4 py-2 text-xs sm:text-sm font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
+                      className={`px-3.5 py-2 text-xs sm:text-sm font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
                         isActive
                           ? "bg-amber-500 text-zinc-950 font-semibold"
                           : "text-zinc-400 hover:text-white"
@@ -850,7 +1185,7 @@ export default function Landing() {
 
                 <div className="mt-8 pt-6 border-t border-white/[0.08] flex items-center justify-between gap-4">
                   <span className="text-xs text-zinc-500">
-                    100% adaptable a PC y móvil
+                    Totalmente adaptable a PC, tablet y móvil
                   </span>
                   <a
                     href="#comparativa"
@@ -865,20 +1200,21 @@ export default function Landing() {
           </div>
         </section>
 
-        {/* Section 4: Ediciones FREE y PRO Explorer */}
+        {/* Section 5: Ediciones FREE y PRO Explorer */}
         <section id="ediciones" className="py-24 px-6 border-b border-white/[0.08]">
           <div className="max-w-7xl mx-auto">
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
               <div className="max-w-2xl">
                 <p className="text-xs font-medium text-amber-400 mb-3">
-                  Dos ediciones · Una sola plataforma
+                  Detalle de módulos · Edición FREE y Edición PRO
                 </p>
                 <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-white [text-wrap:balance]">
-                  Lanza gratis con FREE o monetiza al máximo con PRO
+                  Todo lo que incluye cada edición sin letras pequeñas
                 </h2>
                 <p className="mt-4 text-base text-zinc-400 leading-relaxed">
-                  Explora en detalle cada módulo incluido en la Edición FREE (100% gratuita) y
-                  todo lo que desbloquea la Edición PRO al activar tu licencia.
+                  Cambia entre la Edición FREE (100% gratuita para lanzar tu servidor) y la
+                  Edición PRO (todo lo de FREE más minijuegos, multiplataforma, economía y
+                  Estudio de Diseño).
                 </p>
               </div>
 
@@ -911,7 +1247,7 @@ export default function Landing() {
                       : "text-zinc-400 hover:text-white"
                   }`}
                 >
-                  Edición PRO · Suite Completa
+                  Edición PRO · Completa
                 </button>
               </div>
             </div>
@@ -921,10 +1257,11 @@ export default function Landing() {
                 <div className="mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-white/[0.08]">
                   <div>
                     <h3 className="font-display text-2xl font-bold text-white">
-                      Edición FREE — 100% funcional desde el primer día
+                      Edición FREE — Base completa, rápida y segura sin costo
                     </h3>
                     <p className="mt-1 text-sm text-zinc-400">
-                      Ideal para abrir tu servidor con presentación moderna, rápida y segura sin costo inicial.
+                      Incluye compatibilidad S6–S21, caché SWR, Plantilla Clásica Navy,
+                      rankings con escudos, UCP básico y Panel Admin con rastreo IP/HWID.
                     </p>
                   </div>
                   <a
@@ -936,23 +1273,23 @@ export default function Landing() {
                   </a>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                  {FREE_MODULES.map((mod, idx) => (
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  {FREE_MODULES.map((mod) => (
                     <div
                       key={mod.title}
-                      className="bg-[#0d0d12] border border-white/[0.08] rounded-xl p-6"
+                      className="bg-[#0d0d12] border border-white/[0.08] rounded-xl p-7"
                     >
                       <div className="font-mono text-xs text-zinc-500 mb-2">
-                        0{idx + 1}
+                        {mod.number}
                       </div>
-                      <h4 className="font-display text-lg font-bold text-white mb-4">
+                      <h4 className="font-display text-xl font-bold text-white mb-5">
                         {mod.title}
                       </h4>
-                      <ul className="space-y-2.5">
+                      <ul className="space-y-3">
                         {mod.items.map((item) => (
                           <li
                             key={item}
-                            className="flex items-start gap-2.5 text-sm text-zinc-400 leading-relaxed"
+                            className="flex items-start gap-2.5 text-sm text-zinc-300 leading-relaxed"
                           >
                             <Check className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
                             <span>{item}</span>
@@ -968,27 +1305,31 @@ export default function Landing() {
                 <div className="mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-white/[0.08]">
                   <div>
                     <h3 className="font-display text-2xl font-bold text-white">
-                      Edición PRO — Suite de Monetización, Gamificación y Diseño
+                      Edición PRO — Todo lo de FREE más 7 suites exclusivas
                     </h3>
                     <p className="mt-1 text-sm text-zinc-400">
-                      Incluye todo lo de la Edición FREE y desbloquea los módulos comerciales y de retención diaria.
+                      Desbloquea la Sala de Minijuegos, Multiplataforma con Guía iOS,
+                      WebShop XML/TXT, Mercado P2P, pasarelas de pago, VIP 1–3 y Estudio PRO.
                     </p>
                   </div>
                   <a
                     href="#precios"
                     className="inline-flex items-center gap-2 text-sm font-semibold text-amber-400 hover:text-amber-300 transition-colors whitespace-nowrap shrink-0"
                   >
-                    Ver licencia PRO ($200 único)
+                    Ver Licencia PRO ($200 único)
                     <ArrowRight className="w-4 h-4" />
                   </a>
                 </div>
 
-                <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                   {PRO_MODULES.map((group) => (
                     <div
                       key={group.category}
                       className="bg-[#0d0d12] border border-white/[0.08] rounded-xl p-7 flex flex-col"
                     >
+                      <div className="font-mono text-xs text-zinc-500 mb-2">
+                        {group.number}
+                      </div>
                       <h4 className="font-display text-lg font-bold text-amber-400 pb-4 border-b border-white/[0.08]">
                         {group.category}
                       </h4>
@@ -998,7 +1339,7 @@ export default function Landing() {
                             <h5 className="text-sm font-semibold text-white">
                               {item.name}
                             </h5>
-                            <p className="mt-1 text-sm text-zinc-400 leading-relaxed">
+                            <p className="mt-1.5 text-sm text-zinc-400 leading-relaxed">
                               {item.detail}
                             </p>
                           </div>
@@ -1012,13 +1353,13 @@ export default function Landing() {
           </div>
         </section>
 
-        {/* Section 5: Comparison Matrix FREE vs PRO */}
+        {/* Section 6: Grouped Comparison Matrix FREE vs PRO */}
         <section id="comparativa" className="py-24 px-6 border-b border-white/[0.08] bg-[#0a0a0e]">
           <div className="max-w-6xl mx-auto">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
               <div>
                 <p className="text-xs font-medium text-amber-400 mb-3">
-                  Comparativa transparente
+                  Comparativa por categorías · v4.1.2
                 </p>
                 <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-white">
                   Edición FREE frente a Edición PRO
@@ -1035,7 +1376,7 @@ export default function Landing() {
                       : "text-zinc-400 hover:text-white"
                   }`}
                 >
-                  Todas (14)
+                  Todas (10)
                 </button>
                 <button
                   type="button"
@@ -1046,7 +1387,7 @@ export default function Landing() {
                       : "text-zinc-400 hover:text-white"
                   }`}
                 >
-                  En FREE (6)
+                  En FREE (2)
                 </button>
                 <button
                   type="button"
@@ -1063,12 +1404,12 @@ export default function Landing() {
             </div>
 
             <div className="overflow-x-auto rounded-xl border border-white/[0.08] bg-[#0d0d12]">
-              <table className="w-full text-left border-collapse min-w-[640px]">
+              <table className="w-full text-left border-collapse min-w-[680px]">
                 <thead>
                   <tr className="border-b border-white/[0.08] bg-[#111118] text-xs font-semibold text-zinc-400">
-                    <th className="py-4 px-6">Característica o módulo</th>
-                    <th className="py-4 px-6 w-40 text-center">Edición FREE</th>
-                    <th className="py-4 px-6 w-40 text-center text-amber-400">
+                    <th className="py-4 px-6">Categoría y módulos incluidos</th>
+                    <th className="py-4 px-6 w-36 text-center">Edición FREE</th>
+                    <th className="py-4 px-6 w-36 text-center text-amber-400">
                       Edición PRO
                     </th>
                   </tr>
@@ -1079,24 +1420,27 @@ export default function Landing() {
                       key={row.feature}
                       className="hover:bg-white/[0.02] transition-colors"
                     >
-                      <td className="py-4 px-6 text-zinc-200 font-medium">
-                        {row.feature}
+                      <td className="py-4 px-6">
+                        <div className="text-zinc-100 font-semibold">{row.feature}</div>
+                        <div className="text-xs text-zinc-400 mt-1 leading-relaxed">
+                          {row.detail}
+                        </div>
                       </td>
-                      <td className="py-4 px-6 text-center">
+                      <td className="py-4 px-6 text-center align-middle">
                         {row.free ? (
-                          <span className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-400">
+                          <span className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-400 whitespace-nowrap">
                             <Check className="w-4 h-4" />
                             Incluido
                           </span>
                         ) : (
-                          <span className="inline-flex items-center gap-1.5 text-xs text-zinc-500">
+                          <span className="inline-flex items-center gap-1.5 text-xs text-zinc-500 whitespace-nowrap">
                             <Minus className="w-4 h-4" />
                             Solo PRO
                           </span>
                         )}
                       </td>
-                      <td className="py-4 px-6 text-center">
-                        <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-400">
+                      <td className="py-4 px-6 text-center align-middle">
+                        <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-400 whitespace-nowrap">
                           <Check className="w-4 h-4" />
                           Incluido
                         </span>
@@ -1109,19 +1453,20 @@ export default function Landing() {
           </div>
         </section>
 
-        {/* Section 6: Pricing Plans */}
+        {/* Section 7: Pricing Plans */}
         <section id="precios" className="py-24 px-6 border-b border-white/[0.08]">
           <div className="max-w-7xl mx-auto">
             <div className="max-w-2xl mb-14">
               <p className="text-xs font-medium text-amber-400 mb-3">
-                Licenciamiento simple · Sin mensualidades ocultas
+                Licenciamiento transparente · Sin mensualidades
               </p>
               <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-white">
                 Elige la edición ideal para tu servidor
               </h2>
               <p className="mt-4 text-base text-zinc-400 leading-relaxed">
-                Empieza sin inversión con la Edición FREE o activa la licencia PRO vitalicia
-                cuando necesites WebShop, Mercado P2P, donaciones y personalización avanzada.
+                Lanza hoy con la Edición FREE o activa tu Licencia PRO Vitalicia de pago
+                único para desbloquear la Sala de Minijuegos, soporte Multiplataforma,
+                WebShop, Mercado P2P y Estudio de Diseño PRO.
               </p>
             </div>
 
@@ -1139,26 +1484,26 @@ export default function Landing() {
                   <span className="text-sm text-zinc-400">gratis para siempre</span>
                 </div>
                 <p className="mt-4 text-sm text-zinc-400 leading-relaxed">
-                  Todo lo necesario para lanzar tu servidor de MU Online con velocidad,
-                  rankings completos, UCP y Panel Admin v4.1.2.
+                  Paquete autónomo listo para producción con Plantilla Clásica Navy,
+                  rankings completos, chat, UCP básico y Panel Admin con rastreo IP/HWID.
                 </p>
 
                 <ul className="mt-7 space-y-3 text-sm text-zinc-300 flex-1 border-t border-white/[0.08] pt-6">
                   <li className="flex items-start gap-2.5">
                     <Check className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
-                    <span>Portal, Noticias, Rankings, Castle Siege y Eventos</span>
+                    <span>Portal, Noticias, Rankings con escudos, Castle Siege y Chat</span>
                   </li>
                   <li className="flex items-start gap-2.5">
                     <Check className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
-                    <span>Panel UCP completo y ACP v4.1.2 con Bans IP/HWID</span>
+                    <span>Panel Admin con Bans Cuenta/IP/HWID, SMTP y Diagnóstico SQL</span>
                   </li>
                   <li className="flex items-start gap-2.5">
                     <Check className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
-                    <span>Multi-emulador S6 – S21 e instalador web en 4 pasos</span>
+                    <span>Multi-emulador S6–S21 (16/25/32 bytes) y caché inteligente SWR</span>
                   </li>
                   <li className="flex items-start gap-2.5">
                     <Check className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
-                    <span>Actualizable a PRO en 1 clic sin perder datos</span>
+                    <span>Actualizable a PRO sin reinstalar ni tocar tu base SQL</span>
                   </li>
                 </ul>
 
@@ -1175,7 +1520,7 @@ export default function Landing() {
                     </a>
                   ) : (
                     <Link
-                      to="/login"
+                      to="/login?mode=register"
                       className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg text-sm font-semibold text-white bg-white/[0.06] border border-white/12 hover:bg-white/[0.12] transition-colors whitespace-nowrap"
                     >
                       <Download className="w-4 h-4" />
@@ -1185,7 +1530,7 @@ export default function Landing() {
                 </div>
               </div>
 
-              {/* Plan 2: PRO Lifetime (Single Dominant Focus) */}
+              {/* Plan 2: PRO Lifetime ($200) */}
               <div className="bg-[#121218] border border-amber-500/45 rounded-xl p-8 flex flex-col relative overflow-hidden">
                 <div className="absolute top-0 inset-x-0 h-[2px] bg-amber-500" />
                 <p className="text-xs font-medium text-amber-400">
@@ -1201,30 +1546,30 @@ export default function Landing() {
                   <span className="text-sm text-zinc-400">pago único</span>
                 </div>
                 <p className="mt-4 text-sm text-zinc-300 leading-relaxed">
-                  La licencia definitiva para proyectos serios. Desbloquea WebShop S6–S21,
-                  Mercado P2P, donaciones, gamificación y Estudio de Diseño PRO.
+                  Todo el ecosistema v4.1.2 sin límites: Sala de Minijuegos, soporte
+                  Multiplataforma + Guía iOS, WebShop XML/TXT, Mercado P2P, VIP y Estudio PRO.
                 </p>
 
                 <ul className="mt-7 space-y-3 text-sm text-zinc-200 flex-1 border-t border-white/[0.08] pt-6">
                   <li className="flex items-start gap-2.5">
                     <Check className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
-                    <span>Licencia PRO de por vida sin renovaciones</span>
+                    <span>Licencia PRO vitalicia de por vida sin renovaciones</span>
                   </li>
                   <li className="flex items-start gap-2.5">
                     <Check className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
-                    <span>Todos los módulos de monetización, VIP y gamificación</span>
+                    <span>5 Minijuegos (Ruleta, Minas, Raspa, Lotería y Torre) + Multiplataforma iOS</span>
                   </li>
                   <li className="flex items-start gap-2.5">
                     <Check className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
-                    <span>Estudio de Diseño PRO, Tickets y Servicios S21</span>
+                    <span>WebShop S6–S21, Mercado P2P, Donaciones, VIP 1–3 y Streamers</span>
                   </li>
                   <li className="flex items-start gap-2.5">
                     <Check className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
-                    <span>Instalación remota gratuita y soporte prioritario</span>
+                    <span>Estudio de Diseño PRO, fondos en video, Sliders y Tickets</span>
                   </li>
                   <li className="flex items-start gap-2.5">
                     <Check className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
-                    <span>1 dominio o IP modificable desde tu Área de Cliente</span>
+                    <span>Instalación remota gratuita, soporte prioritario y dominio editable</span>
                   </li>
                 </ul>
 
@@ -1264,7 +1609,7 @@ export default function Landing() {
                 </div>
                 <p className="mt-4 text-sm text-zinc-400 leading-relaxed">
                   Para estudios, hostings y desarrolladores de servidores MU Online que
-                  desean distribuir Onyx CMS PRO a sus clientes.
+                  desean ofrecer Onyx CMS v4.1.2 PRO a sus propios clientes.
                 </p>
 
                 <ul className="mt-7 space-y-3 text-sm text-zinc-300 flex-1 border-t border-white/[0.08] pt-6">
@@ -1303,27 +1648,28 @@ export default function Landing() {
           </div>
         </section>
 
-        {/* Section 7: Technical Requirements + Quick Deploy + FAQ */}
+        {/* Section 8: Technical Requirements + Quick Deploy + FAQ */}
         <section id="requisitos" className="py-24 px-6 bg-[#0a0a0e]">
           <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
             {/* Technical Requirements */}
             <div className="lg:col-span-5 space-y-8">
               <div>
                 <p className="text-xs font-medium text-amber-400 mb-3">
-                  Requisitos técnicos y despliegue
+                  Requisitos técnicos y despliegue autónomo
                 </p>
                 <h2 className="font-display text-3xl font-bold tracking-tight text-white">
-                  Operativo en tu VPS en minutos
+                  Operativo sin instalar node_modules
                 </h2>
                 <p className="mt-3 text-sm sm:text-base text-zinc-400 leading-relaxed">
-                  Sin dependencias rotas ni configuraciones complejas. Compatible con
-                  entornos Windows Server y Linux.
+                  Se distribuye como un paquete autónomo compilado en{" "}
+                  <span className="font-mono text-zinc-200">app.js</span> junto al frontend
+                  optimizado para Windows Server y Linux.
                 </p>
               </div>
 
               <dl className="divide-y divide-white/[0.08] border-y border-white/[0.08]">
                 <div className="py-4 flex flex-col sm:flex-row sm:justify-between gap-1">
-                  <dt className="text-sm font-medium text-zinc-400">Servidor</dt>
+                  <dt className="text-sm font-medium text-zinc-400">Entorno</dt>
                   <dd className="text-sm text-white sm:text-right">
                     VPS Windows / Linux o Hosting Node.js
                   </dd>
@@ -1337,13 +1683,13 @@ export default function Landing() {
                 <div className="py-4 flex flex-col sm:flex-row sm:justify-between gap-1">
                   <dt className="text-sm font-medium text-zinc-400">Base de Datos</dt>
                   <dd className="text-sm text-white sm:text-right">
-                    Microsoft SQL Server (2008 R2 – 2022)
+                    SQL Server (2008 R2 – 2022) · Baúl 16/25/32 bytes
                   </dd>
                 </div>
                 <div className="py-4 flex flex-col sm:flex-row sm:justify-between gap-1">
                   <dt className="text-sm font-medium text-zinc-400">Emuladores</dt>
                   <dd className="text-sm text-white sm:text-right">
-                    MuDevs S6–S21, Louis, IGCN, MuEmu, ZTeam, TitanTech
+                    MSPro, MuDevs (S6–S21), Louis, IGCN, MuEmu y ZTeam
                   </dd>
                 </div>
               </dl>
@@ -1351,20 +1697,20 @@ export default function Landing() {
               <div className="rounded-xl border border-white/[0.08] bg-[#0d0d12] p-6">
                 <div className="flex items-center gap-2 text-xs font-medium text-zinc-400 mb-4">
                   <Terminal className="w-4 h-4 text-amber-400" />
-                  <span>Flujo de instalación limpia</span>
+                  <span>Despliegue en 3 pasos</span>
                 </div>
                 <ol className="space-y-3 text-sm text-zinc-300 font-mono">
                   <li className="flex items-start gap-3">
                     <span className="text-amber-400">01.</span>
-                    <span>Sube los archivos empaquetados a tu VPS</span>
+                    <span>Sube el paquete autónomo (app.js + frontend) a tu VPS</span>
                   </li>
                   <li className="flex items-start gap-3">
                     <span className="text-amber-400">02.</span>
-                    <span>Ejecuta node app.js (o pm2 start app.js)</span>
+                    <span>Ejecuta node app.js (o pm2 start app.js) sin npm install</span>
                   </li>
                   <li className="flex items-start gap-3">
                     <span className="text-amber-400">03.</span>
-                    <span>Abre /install en tu navegador y conecta tu SQL</span>
+                    <span>Abre /install para detección SQL y elige modo FREE o PRO</span>
                   </li>
                 </ol>
               </div>
@@ -1412,10 +1758,11 @@ export default function Landing() {
               <div className="mt-8 rounded-xl border border-white/[0.08] bg-[#0d0d12] p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
                   <h3 className="text-base font-semibold text-white">
-                    ¿Tienes dudas sobre tu emulador o migración?
+                    ¿Tienes dudas sobre tu emulador o estructura SQL?
                   </h3>
                   <p className="mt-1 text-sm text-zinc-400">
-                    Escríbenos directamente por WhatsApp y te asesoramos con tu configuración SQL.
+                    Escríbenos directamente por WhatsApp y te asesoramos con la activación
+                    PRO o configuración de tu servidor.
                   </p>
                 </div>
                 <a
@@ -1443,6 +1790,9 @@ export default function Landing() {
           </div>
 
           <div className="flex flex-wrap items-center justify-center gap-6 text-xs text-zinc-400">
+            <a href="#novedades" className="hover:text-white transition-colors">
+              Novedades
+            </a>
             <a href="#arquitectura" className="hover:text-white transition-colors">
               Arquitectura
             </a>

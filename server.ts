@@ -3,7 +3,7 @@ import cors from 'cors';
 import path from 'path';
 import multer from 'multer';
 import { initializeApp } from 'firebase/app';
-import { getFirestore, collection, query, where, getDocs, addDoc, updateDoc, doc } from 'firebase/firestore';
+import { getFirestore, collection, query, where, getDocs, getDoc, addDoc, updateDoc, doc } from 'firebase/firestore';
 import fs from 'fs';
 
 const configPath = path.resolve(process.cwd(), 'firebase-applet-config.json');
@@ -149,18 +149,47 @@ app.all(['/api/master-license/validate', '/api/validate', '/validate'], upload.n
         return;
       }
 
+      let latestVersion = '4.1.2';
+      let releaseUrl = '';
+      try {
+        const settingsSnap = await getDoc(doc(db, 'settings', 'cms'));
+        if (settingsSnap.exists()) {
+          const settingsData = settingsSnap.data();
+          if (typeof settingsData.latestVersion === 'string' && settingsData.latestVersion.trim()) {
+            latestVersion = settingsData.latestVersion.trim();
+          }
+          const rawReleaseUrl =
+            typeof settingsData.releaseUrl === 'string' && settingsData.releaseUrl.trim()
+              ? settingsData.releaseUrl.trim()
+              : typeof settingsData.downloadUrl === 'string'
+                ? settingsData.downloadUrl.trim()
+                : '';
+          if (rawReleaseUrl) {
+            releaseUrl = rawReleaseUrl;
+          }
+        }
+      } catch (settingsErr) {
+        console.warn('[Validation Settings] Could not load settings/cms, using default version:', settingsErr);
+      }
+
       console.log(`[Validation Success] License valid`);
-      res.status(200).json({ 
-        valid: true, 
+      const responsePayload: Record<string, any> = {
+        valid: true,
         success: true,
         status: 'active',
-        message: 'License is valid', 
+        message: 'License is valid',
         type: licenseData.type || 'standard',
         domain: normRequest,
         license_key: license_key,
         code: 1,
-        active: true
-      });
+        active: true,
+        latest_version: latestVersion,
+      };
+      if (releaseUrl) {
+        responsePayload.release_url = releaseUrl;
+      }
+
+      res.status(200).json(responsePayload);
     } catch (error: any) {
       console.error('Error validating license:', error);
       res.status(200).json({ 

@@ -69,6 +69,8 @@ export default function Admin() {
   const [downloadUrl, setDownloadUrl] = useState("");
   const [demoUrl, setDemoUrl] = useState("");
   const [whatsappNumber, setWhatsappNumber] = useState("584242770219");
+  const [latestVersion, setLatestVersion] = useState("4.1.2");
+  const [releaseUrl, setReleaseUrl] = useState("");
   const [savingUrl, setSavingUrl] = useState(false);
   const [editingDomainId, setEditingDomainId] = useState<string | null>(null);
   const [newDomainForEdit, setNewDomainForEdit] = useState("");
@@ -160,6 +162,10 @@ export default function Admin() {
         if (docSnap.data().whatsappNumber) {
           setWhatsappNumber(docSnap.data().whatsappNumber);
         }
+        if (docSnap.data().latestVersion) {
+          setLatestVersion(docSnap.data().latestVersion);
+        }
+        setReleaseUrl(docSnap.data().releaseUrl || "");
       }
     } catch (e: any) {
       if (e.message && e.message.includes("offline")) {
@@ -174,17 +180,21 @@ export default function Admin() {
     setSavingUrl(true);
     try {
       const sanitizedWhatsapp = whatsappNumber.replace(/[^\d]/g, "");
+      const cleanVersion = latestVersion.trim() || "4.1.2";
       await setDoc(
         doc(db, "settings", "cms"),
         {
           downloadUrl: downloadUrl.trim(),
           demoUrl: demoUrl.trim(),
           whatsappNumber: sanitizedWhatsapp,
+          latestVersion: cleanVersion,
+          releaseUrl: releaseUrl.trim(),
         },
         { merge: true }
       );
       setWhatsappNumber(sanitizedWhatsapp);
-      showFeedback("success", "Enlaces y WhatsApp actualizados correctamente.");
+      setLatestVersion(cleanVersion);
+      showFeedback("success", "Configuración, enlaces y versión actualizados correctamente.");
     } catch (e: any) {
       console.error("Error saving url", e);
       showFeedback("error", "No se pudo guardar la configuración.");
@@ -521,6 +531,30 @@ export default function Admin() {
                   value={demoUrl}
                   onChange={(e) => setDemoUrl(e.target.value)}
                   placeholder="https://demo.onyxcms.com"
+                  className="bg-[#070709] border border-white/10 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-500 transition-colors w-full"
+                />
+              </div>
+              <div className="pt-2 border-t border-white/[0.06]">
+                <label className="text-xs text-zinc-400 block mb-1">
+                  Última versión publicada (aviso en panel)
+                </label>
+                <input
+                  type="text"
+                  value={latestVersion}
+                  onChange={(e) => setLatestVersion(e.target.value)}
+                  placeholder="4.1.2"
+                  className="bg-[#070709] border border-white/10 rounded-lg px-3 py-2 text-xs font-mono text-amber-300 focus:outline-none focus:border-amber-500 transition-colors w-full"
+                />
+              </div>
+              <div>
+                <label className="text-xs text-zinc-400 block mb-1">
+                  URL del release / actualización (opcional)
+                </label>
+                <input
+                  type="url"
+                  value={releaseUrl}
+                  onChange={(e) => setReleaseUrl(e.target.value)}
+                  placeholder="Vacío = usa el enlace .ZIP"
                   className="bg-[#070709] border border-white/10 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-500 transition-colors w-full"
                 />
               </div>
