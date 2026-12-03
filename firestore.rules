@@ -22,7 +22,15 @@ service cloud.firestore {
              data.email is string && data.email.size() <= 100 &&
              data.domain is string && data.domain.size() <= 100 &&
              data.status in ['active', 'revoked'] &&
-             data.type in ['trial', 'unlimited', 'reseller'];
+             data.type in ['trial', 'standard', 'unlimited', 'reseller'];
+    }
+
+    // Validation for Gallery Item
+    function isValidGalleryItem(data) {
+      return data.keys().hasAll(['title', 'category', 'imageUrl', 'createdAt']) &&
+             data.title is string && data.title.size() >= 1 && data.title.size() <= 120 &&
+             data.category is string && data.category.size() >= 1 && data.category.size() <= 50 &&
+             data.imageUrl is string && data.imageUrl.size() >= 10 && data.imageUrl.size() <= 750000;
     }
 
     match /licenses/{licenseKey} {
@@ -35,8 +43,14 @@ service cloud.firestore {
     }
     
     match /settings/{docId} {
-      allow read: if request.auth != null;
-      allow write: if request.auth != null && request.auth.token.email == "brayan782@gmail.com";
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /gallery/{imageId} {
+      allow get, list: if true;
+      allow create, update: if isAdmin() && isValidGalleryItem(incoming());
+      allow delete: if isAdmin();
     }
   }
 }

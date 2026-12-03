@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { doc, getDoc } from "firebase/firestore";
 import { db } from "../lib/firebase";
 import ProductStage from "../components/ProductStage";
+import PublicGallery from "../components/PublicGallery";
 import {
   ArrowRight,
   Check,
@@ -453,6 +454,12 @@ export default function Landing() {
               Producto
             </a>
             <a
+              href="#galeria"
+              className="hover:text-white transition-colors whitespace-nowrap shrink-0"
+            >
+              Galería
+            </a>
+            <a
               href="#arquitectura"
               className="hover:text-white transition-colors whitespace-nowrap shrink-0"
             >
@@ -469,12 +476,6 @@ export default function Landing() {
               className="hover:text-white transition-colors whitespace-nowrap shrink-0"
             >
               Precios
-            </a>
-            <a
-              href="#requisitos"
-              className="hover:text-white transition-colors whitespace-nowrap shrink-0"
-            >
-              Requisitos
             </a>
           </nav>
 
@@ -507,6 +508,13 @@ export default function Landing() {
                 className="py-1.5 hover:text-white"
               >
                 Producto
+              </a>
+              <a
+                href="#galeria"
+                onClick={() => setMobileMenuOpen(false)}
+                className="py-1.5 hover:text-white"
+              >
+                Galería de Fotos
               </a>
               <a
                 href="#arquitectura"
@@ -664,6 +672,9 @@ export default function Landing() {
             </div>
           </div>
         </section>
+
+        {/* Visual Gallery (Admin Managed) */}
+        <PublicGallery />
 
         {/* Section 2: Bento Architecture & v4.1.2 Capabilities */}
         <section id="arquitectura" className="py-24 px-6 border-b border-white/[0.07]">
@@ -1471,6 +1482,9 @@ export default function Landing() {
             <a href="#inicio" className="hover:text-white transition-colors">
               Producto
             </a>
+            <a href="#galeria" className="hover:text-white transition-colors">
+              Galería
+            </a>
             <a href="#arquitectura" className="hover:text-white transition-colors">
               Arquitectura
             </a>
@@ -1479,6 +1493,9 @@ export default function Landing() {
             </a>
             <a href="#precios" className="hover:text-white transition-colors">
               Precios
+            </a>
+            <a href="#requisitos" className="hover:text-white transition-colors">
+              Requisitos
             </a>
             <Link to="/login" className="hover:text-amber-400 transition-colors">
               Área de Cliente

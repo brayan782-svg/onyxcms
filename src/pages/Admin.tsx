@@ -28,7 +28,10 @@ import {
   Edit2,
   AlertCircle,
   CheckCircle2,
+  Image as ImageIcon,
+  KeyRound,
 } from "lucide-react";
+import AdminGalleryManager from "../components/AdminGalleryManager";
 
 interface License {
   id: string;
@@ -74,6 +77,7 @@ export default function Admin() {
   const [savingUrl, setSavingUrl] = useState(false);
   const [editingDomainId, setEditingDomainId] = useState<string | null>(null);
   const [newDomainForEdit, setNewDomainForEdit] = useState("");
+  const [adminTab, setAdminTab] = useState<"licenses" | "gallery">("licenses");
   const [feedback, setFeedback] = useState<{
     type: "success" | "error";
     text: string;
@@ -584,11 +588,53 @@ export default function Admin() {
 
         {/* Main Content */}
         <section className="lg:col-span-9 flex flex-col gap-6 min-w-0">
-          {/* Create License Form */}
-          <div className="onyx-card p-6">
-            <h2 className="font-display text-lg font-bold text-white mb-5">
-              Generar nueva licencia PRO
-            </h2>
+          {/* Admin Workspace Tabs */}
+          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/[0.08] pb-4">
+            <div
+              role="tablist"
+              aria-label="Secciones del panel administrador"
+              className="inline-flex items-center p-1 rounded-xl bg-[#0e0e14] border border-white/[0.08]"
+            >
+              <button
+                type="button"
+                role="tab"
+                aria-selected={adminTab === "licenses"}
+                onClick={() => setAdminTab("licenses")}
+                className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-medium transition-colors whitespace-nowrap shrink-0 ${
+                  adminTab === "licenses"
+                    ? "bg-amber-500 text-zinc-950 font-semibold"
+                    : "text-zinc-400 hover:text-white"
+                }`}
+              >
+                <KeyRound className="w-4 h-4" />
+                Licencias y Auditoría
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={adminTab === "gallery"}
+                onClick={() => setAdminTab("gallery")}
+                className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-medium transition-colors whitespace-nowrap shrink-0 ${
+                  adminTab === "gallery"
+                    ? "bg-amber-500 text-zinc-950 font-semibold"
+                    : "text-zinc-400 hover:text-white"
+                }`}
+              >
+                <ImageIcon className="w-4 h-4" />
+                Galería de Fotos
+              </button>
+            </div>
+          </div>
+
+          {adminTab === "gallery" ? (
+            <AdminGalleryManager onFeedback={showFeedback} />
+          ) : (
+            <>
+              {/* Create License Form */}
+              <div className="onyx-card p-6">
+                <h2 className="font-display text-lg font-bold text-white mb-5">
+                  Generar nueva licencia PRO
+                </h2>
             <form
               className="grid grid-cols-1 md:grid-cols-2 gap-4"
               onSubmit={handleGenerate}
@@ -1011,6 +1057,8 @@ export default function Admin() {
                 </table>
               </div>
             </div>
+          )}
+            </>
           )}
         </section>
       </main>

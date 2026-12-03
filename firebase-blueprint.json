@@ -23,7 +23,7 @@
         },
         "type": {
           "type": "string",
-          "enum": ["standard", "premium", "enterprise"]
+          "enum": ["trial", "standard", "unlimited", "reseller"]
         },
         "createdAt": {
           "type": "timestamp"
@@ -33,6 +33,57 @@
         }
       },
       "required": ["key", "email", "domain", "status", "type", "createdAt"]
+    },
+    "GalleryItem": {
+      "title": "GalleryItem",
+      "description": "A promotional screenshot or photo uploaded by the admin for the public gallery.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Display title of the screenshot."
+        },
+        "category": {
+          "type": "string",
+          "maxLength": 50,
+          "description": "Module category (e.g. Portal, Minijuegos, Panel Admin)."
+        },
+        "caption": {
+          "type": "string",
+          "maxLength": 280,
+          "description": "Optional short description."
+        },
+        "imageUrl": {
+          "type": "string",
+          "maxLength": 750000,
+          "description": "HTTPS URL or optimized WebP/JPEG data URL under Firestore size limits."
+        },
+        "order": {
+          "type": "number",
+          "description": "Display ordering index."
+        },
+        "createdAt": {
+          "type": "timestamp"
+        },
+        "createdBy": {
+          "type": "string",
+          "maxLength": 120
+        }
+      },
+      "required": ["title", "category", "imageUrl", "createdAt"]
+    },
+    "CmsSettings": {
+      "title": "CmsSettings",
+      "description": "Public links, WhatsApp number, and latest CMS release metadata.",
+      "type": "object",
+      "properties": {
+        "downloadUrl": { "type": "string" },
+        "demoUrl": { "type": "string" },
+        "whatsappNumber": { "type": "string" },
+        "latestVersion": { "type": "string" },
+        "releaseUrl": { "type": "string" }
+      }
     }
   },
   "firestore": {
@@ -40,7 +91,19 @@
       "schema": {
         "$ref": "#/entities/License"
       },
-      "description": "Stores the generated master licenses. The document ID is the license key."
+      "description": "Stores the generated master licenses."
+    },
+    "gallery/{imageId}": {
+      "schema": {
+        "$ref": "#/entities/GalleryItem"
+      },
+      "description": "Stores screenshots and promotional images managed by the admin for the landing gallery."
+    },
+    "settings/{docId}": {
+      "schema": {
+        "$ref": "#/entities/CmsSettings"
+      },
+      "description": "Stores CMS configuration such as downloadUrl, demoUrl, whatsappNumber, and latestVersion."
     }
   }
 }
